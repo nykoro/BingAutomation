@@ -1,8 +1,22 @@
+import sys
+import os
 import time
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.edge.service import Service
 from selenium.webdriver.edge.options import Options
+
+# Adptation to .exe works without user need to download the edge drivers
+if getattr(sys, 'frozen', False):
+    # Running as .exe
+    base_path = sys._MEIPASS
+else:
+    # Running as .py
+    base_path = os.path.dirname(__file__)
+
+driver_path = os.path.join(base_path, "edgedriver_win64", "msedgedriver.exe")
+
+
 
 # 40 searches list (We just need 30 but I did put 40 for precaution)
 # Sometimes a few searches will not be contabilized
@@ -56,7 +70,7 @@ pesquisas = [
 ]
 
 # msedgedriver.exe address 
-driver_path = r".\edgedriver_win64\msedgedriver.exe"
+driver_path = os.path.join(os.path.dirname(__file__), "edgedriver_win64", "msedgedriver.exe")
 
 # Edge config
 options = Options()
@@ -72,7 +86,7 @@ start_time = time.time()
 
 # Open Bing
 driver.get("https://www.bing.com")
-time.sleep(3)
+time.sleep(5)
 
 # Searches are asked here
 for termo in pesquisas:
